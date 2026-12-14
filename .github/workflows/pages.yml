@@ -23,6 +23,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Remove stale custom domain
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          printf '{"cname":null}' | gh api \
+            --method PUT \
+            "repos/${GITHUB_REPOSITORY}/pages" \
+            --input -
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
